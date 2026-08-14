@@ -9,7 +9,7 @@ env/
 # Datasets & Models binaries
 data/**/*.csv
 data/**/*.zip
-models/*.pkl
+# models/*.pkl
 
 # OS & IDE
 .DS_Store
