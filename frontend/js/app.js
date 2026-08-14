@@ -27,8 +27,10 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   }
 
-  // Backend API URL
-  const API_URL = 'http://127.0.0.1:8080/api/analyze';
+  // Backend API URL (same-origin relative endpoint for single-server deployment)
+  const API_URL = (window.location.protocol.startsWith('http'))
+    ? '/api/analyze'
+    : 'http://127.0.0.1:8080/api/analyze';
 
   if (!analyzeForm) {
     console.warn('Analyze form not found.');

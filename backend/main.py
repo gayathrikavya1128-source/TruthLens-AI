@@ -3,8 +3,10 @@ TruthLens AI - FastAPI Application Entrypoint (Phase 5)
 Configures CORS, registers API routers, and handles server lifecycle events.
 """
 
+import os
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
+from fastapi.staticfiles import StaticFiles
 from backend.api.routes import router as api_router
 from backend.services.ml_service import ml_service
 
@@ -37,18 +39,15 @@ def startup_event():
         print("[STATUS] ML Model & TF-IDF Vectorizer Status: LOADED & READY FOR INFERENCE")
     else:
         print("[WARNING] ML Model Status: NOT LOADED (Run scripts/train.py first)")
-    print("[INFO] API Documentation (Swagger): http://127.0.0.1:8000/docs")
+    print("[INFO] API Documentation (Swagger): /docs")
     print("=" * 65)
 
-@app.get("/")
-def root():
-    """Root endpoint welcome message."""
-    return {
-        "project": "TruthLens AI – Explainable Fake News Detector",
-        "status": "online",
-        "docs": "/docs",
-        "health": "/api/health"
-    }
+# Serve frontend static files (html=True serves index.html at root "/")
+project_root = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+frontend_dir = os.path.join(project_root, "frontend")
+
+if os.path.exists(frontend_dir):
+    app.mount("/", StaticFiles(directory=frontend_dir, html=True), name="frontend")
 
 if __name__ == "__main__":
     import uvicorn
