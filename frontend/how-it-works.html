@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>How It Works – TruthLens AI Pipeline</title>
+  <meta name="description" content="Detailed visual breakdown of TF-IDF feature extraction, Logistic Regression weight calculations, and risk scoring logic.">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <!-- Notice Banner -->
+  <div class="notice-banner">
+    <div class="container">
+      <strong data-i18n="banner_demo">TruthLens AI — Live Explainable ML Assessment System.</strong>
+      <span data-i18n="banner_notice">Current AI analysis model supports English news.</span>
+    </div>
+  </div>
+
+  <!-- Header & Navigation -->
+  <header class="header">
+    <div class="container nav-container">
+      <a href="index.html" class="logo">
+        <div class="logo-icon">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+            <circle cx="12" cy="12" r="3"/>
+          </svg>
+        </div>
+        <div>
+          <span>TruthLens AI</span>
+          <span class="logo-tagline">See the signals. Verify the story.</span>
+        </div>
+      </a>
+
+      <ul class="nav-links">
+        <li><a href="index.html" class="nav-link" data-i18n="nav_home">Home</a></li>
+        <li><a href="analyze.html" class="nav-link" data-i18n="nav_analyze">Analyze Article</a></li>
+        <li><a href="about.html" class="nav-link" data-i18n="nav_about">About</a></li>
+        <li><a href="how-it-works.html" class="nav-link active" data-i18n="nav_how_it_works">How It Works</a></li>
+        <li><a href="model.html" class="nav-link" data-i18n="nav_model">Model Info</a></li>
+      </ul>
+
+      <div class="nav-right" style="display: flex; flex-direction: column; align-items: flex-end; gap: 0.25rem;">
+        <select id="langSelect" class="lang-selector" aria-label="Select Language">
+          <option value="en">English</option>
+          <option value="ta">தமிழ் (Tamil)</option>
+          <option value="hi">हिन्दी (Hindi)</option>
+        </select>
+        <span data-i18n="lang_disclaimer" class="lang-disclaimer-text" style="font-size: 0.65rem; color: var(--text-muted); max-width: 250px; text-align: right; line-height: 1.2;">
+          Language support changes the interface language. It does not mean the underlying ML model is trained for every supported language.
+        </span>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main class="container" style="padding-top: 3rem; padding-bottom: 4rem;">
+    <div style="text-align: center; max-width: 750px; margin: 0 auto 3rem;">
+      <div class="hero-badge" data-i18n="how_badge">⚙️ Machine Learning Architecture</div>
+      <h1 style="font-family: var(--font-heading); font-size: 2.5rem; font-weight: 800; margin-bottom: 1rem;" data-i18n="how_title">Under the Hood of TruthLens AI</h1>
+      <p style="color: var(--text-secondary); font-size: 1.05rem;" data-i18n="how_subtitle">Discover how text cleaning, TF-IDF vectorization, Logistic Regression weights, and heuristic signals combine to generate transparent assessments.</p>
+    </div>
+
+    <!-- Step Breakdown Cards -->
+    <div style="display: flex; flex-direction: column; gap: 2rem; max-width: 900px; margin: 0 auto;">
+      
+      <!-- Step 1 -->
+      <div class="card" style="display: flex; gap: 1.5rem; align-items: flex-start;">
+        <div style="background: rgba(99, 102, 241, 0.2); color: #a5b4fc; width: 44px; height: 44px; border-radius: 12px; display: flex; align-items: center; justify-content: center; font-size: 1.25rem; font-weight: 800; shrink: 0;">1</div>
+        <div>
+          <h2 class="card-title" data-i18n="how_step1_title">Text Cleaning &amp; Preprocessing</h2>
+          <p style="color: var(--text-secondary); font-size: 0.95rem; margin-top: 0.35rem;" data-i18n="how_step1_desc">
+            When text is submitted, HTML markup and extra whitespace are removed. Headlines and body text are merged to form a complete representation of the article's vocabulary.
+          </p>
+        </div>
+      </div>
+ 
+      <!-- Step 2 -->
+      <div class="card" style="display: flex; gap: 1.5rem; align-items: flex-start;">
+        <div style="background: rgba(6, 182, 212, 0.2); color: #67e8f9; width: 44px; height: 44px; border-radius: 12px; display: flex; align-items: center; justify-content: center; font-size: 1.25rem; font-weight: 800; shrink: 0;">2</div>
+        <div>
+          <h2 class="card-title" data-i18n="how_step2_title">TF-IDF Vectorization</h2>
+          <p style="color: var(--text-secondary); font-size: 0.95rem; margin-top: 0.35rem;" data-i18n="how_step2_desc">
+            <strong>Term Frequency - Inverse Document Frequency (TF-IDF)</strong> converts words into numerical importance scores. Words common across all news (like "the" or "and") get low weights, while distinctive terms (like "miracle cure" or "suppressed") receive higher weights.
+          </p>
+        </div>
+      </div>
+ 
+      <!-- Step 3 -->
+      <div class="card" style="display: flex; gap: 1.5rem; align-items: flex-start;">
+        <div style="background: rgba(139, 92, 246, 0.2); color: #c084fc; width: 44px; height: 44px; border-radius: 12px; display: flex; align-items: center; justify-content: center; font-size: 1.25rem; font-weight: 800; shrink: 0;">3</div>
+        <div>
+          <h2 class="card-title" data-i18n="how_step3_title">Logistic Regression Classification</h2>
+          <p style="color: var(--text-secondary); font-size: 0.95rem; margin-top: 0.35rem;" data-i18n="how_step3_desc">
+            Our baseline Logistic Regression classifier evaluates the vector values against weights learned during training on verified datasets. The model outputs a probability score representing confidence in the classification.
+          </p>
+        </div>
+      </div>
+ 
+      <!-- Step 4 -->
+      <div class="card" style="display: flex; gap: 1.5rem; align-items: flex-start;">
+        <div style="background: rgba(16, 185, 129, 0.2); color: #6ee7b7; width: 44px; height: 44px; border-radius: 12px; display: flex; align-items: center; justify-content: center; font-size: 1.25rem; font-weight: 800; shrink: 0;">4</div>
+        <div>
+          <h2 class="card-title" data-i18n="how_step4_title">Feature Weight Extraction &amp; Highlighting</h2>
+          <p style="color: var(--text-secondary); font-size: 0.95rem; margin-top: 0.35rem;" data-i18n="how_step4_desc">
+            Instead of giving only a percentage, TruthLens multiplies the TF-IDF vector by the model coefficients to isolate top positive and negative word contributions, highlighting suspicious phrasing in the article body.
+          </p>
+        </div>
+      </div>
+ 
+      <!-- Step 5 -->
+      <div class="card" style="display: flex; gap: 1.5rem; align-items: flex-start;">
+        <div style="background: rgba(245, 158, 11, 0.2); color: #fcd34d; width: 44px; height: 44px; border-radius: 12px; display: flex; align-items: center; justify-content: center; font-size: 1.25rem; font-weight: 800; shrink: 0;">5</div>
+        <div>
+          <h2 class="card-title" data-i18n="how_step5_title">Risk Scoring Matrix (0–100)</h2>
+          <p style="color: var(--text-secondary); font-size: 0.95rem; margin-top: 0.35rem;" data-i18n="how_step5_desc">
+            The confidence probability and detected linguistic risk signals are mapped to an easy-to-understand 0–100 scale: <strong>0–30 LOW</strong>, <strong>31–60 MEDIUM</strong>, <strong>61–80 HIGH</strong>, and <strong>81–100 VERY HIGH</strong>.
+          </p>
+        </div>
+      </div>
+
+    </div>
+  </main>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-content">
+        <div>
+          <div class="logo" style="margin-bottom: 0.5rem;">
+            <div class="logo-icon" style="width: 28px; height: 28px;">🛡️</div>
+            <span>TruthLens AI</span>
+          </div>
+          <p style="font-size: 0.85rem; color: var(--text-muted);" data-i18n="footer_tagline">Explainable Fake News Detection System</p>
+        </div>
+        <div class="footer-disclaimer" data-i18n="footer_disclaimer">
+          TruthLens AI provides machine learning assessments based on linguistic patterns learned from training data. It does not provide absolute factual verification. Always verify claims through reputable fact-checking organizations.
+        </div>
+      </div>
+      <div class="footer-bottom" data-i18n="footer_project">
+        &copy; 2026 TruthLens AI. Educational Open-Source Project.
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/i18n.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

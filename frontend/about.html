@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>About TruthLens AI – Mission & Ethics</title>
+  <meta name="description" content="Learn about the mission, transparency principles, and educational ethics behind TruthLens AI.">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <!-- Notice Banner -->
+  <div class="notice-banner">
+    <div class="container">
+      <strong data-i18n="banner_demo">TruthLens AI — Live Explainable ML Assessment System.</strong>
+      <span data-i18n="banner_notice">Current AI analysis model supports English news.</span>
+    </div>
+  </div>
+
+  <!-- Header & Navigation -->
+  <header class="header">
+    <div class="container nav-container">
+      <a href="index.html" class="logo">
+        <div class="logo-icon">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+            <circle cx="12" cy="12" r="3"/>
+          </svg>
+        </div>
+        <div>
+          <span>TruthLens AI</span>
+          <span class="logo-tagline">See the signals. Verify the story.</span>
+        </div>
+      </a>
+
+      <ul class="nav-links">
+        <li><a href="index.html" class="nav-link" data-i18n="nav_home">Home</a></li>
+        <li><a href="analyze.html" class="nav-link" data-i18n="nav_analyze">Analyze Article</a></li>
+        <li><a href="about.html" class="nav-link active" data-i18n="nav_about">About</a></li>
+        <li><a href="how-it-works.html" class="nav-link" data-i18n="nav_how_it_works">How It Works</a></li>
+        <li><a href="model.html" class="nav-link" data-i18n="nav_model">Model Info</a></li>
+      </ul>
+
+      <div class="nav-right" style="display: flex; flex-direction: column; align-items: flex-end; gap: 0.25rem;">
+        <select id="langSelect" class="lang-selector" aria-label="Select Language">
+          <option value="en">English</option>
+          <option value="ta">தமிழ் (Tamil)</option>
+          <option value="hi">हिन्दी (Hindi)</option>
+        </select>
+        <span data-i18n="lang_disclaimer" class="lang-disclaimer-text" style="font-size: 0.65rem; color: var(--text-muted); max-width: 250px; text-align: right; line-height: 1.2;">
+          Language support changes the interface language. It does not mean the underlying ML model is trained for every supported language.
+        </span>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main class="container" style="padding-top: 3rem; padding-bottom: 4rem;">
+    <div style="max-width: 800px; margin: 0 auto;">
+      <div class="hero-badge" data-i18n="about_badge">💡 Mission &amp; Ethics</div>
+      <h1 style="font-family: var(--font-heading); font-size: 2.5rem; font-weight: 800; margin-bottom: 1.5rem;" data-i18n="about_title">Empowering Media Literacy Through Transparent AI</h1>
+      
+      <div class="card" style="margin-bottom: 2rem;">
+        <h2 class="card-title" data-i18n="about_card1_title">What is TruthLens AI?</h2>
+        <p style="color: var(--text-secondary); margin-bottom: 1rem;" data-i18n="about_card1_p1">
+          TruthLens AI is an open educational project designed to bridge the gap between machine learning predictions and human understanding. Most automated news detectors act as "black boxes"—giving a verdict without explaining why.
+        </p>
+        <p style="color: var(--text-secondary);" data-i18n="about_card1_p2">
+          TruthLens AI focuses on <strong>Explainability and Trust</strong>. It dissects linguistic patterns, headline clickbait signals, and attribution structures so readers can develop critical thinking skills.
+        </p>
+      </div>
+
+      <div class="card" style="margin-bottom: 2rem;">
+        <h2 class="card-title" data-i18n="about_card2_title">Core Principles</h2>
+        
+        <div style="display: flex; flex-direction: column; gap: 1.25rem; margin-top: 1rem;">
+          <div style="display: flex; gap: 1rem; align-items: flex-start;">
+            <div style="background: rgba(99, 102, 241, 0.2); color: #a5b4fc; padding: 0.5rem; border-radius: 8px; font-weight: 700;">1</div>
+            <div>
+              <strong style="color: var(--text-primary); font-size: 1.05rem;" data-i18n="about_principle1_title">AI is an Assessment Tool, Not Absolute Truth</strong>
+              <p style="color: var(--text-secondary); font-size: 0.9rem;" data-i18n="about_principle1_desc">Machine learning models detect statistical patterns in vocabulary. They cannot perform physical ground-truth investigation. Predictions are labeled as "Model Assessments".</p>
+            </div>
+          </div>
+ 
+          <div style="display: flex; gap: 1rem; align-items: flex-start;">
+            <div style="background: rgba(6, 182, 212, 0.2); color: #67e8f9; padding: 0.5rem; border-radius: 8px; font-weight: 700;">2</div>
+            <div>
+              <strong style="color: var(--text-primary); font-size: 1.05rem;" data-i18n="about_principle2_title">Explainable Machine Learning (XAI)</strong>
+              <p style="color: var(--text-secondary); font-size: 0.9rem;" data-i18n="about_principle2_desc">Every prediction highlights influential words, positive/negative feature coefficients, and suspicious phrasing directly within the text.</p>
+            </div>
+          </div>
+ 
+          <div style="display: flex; gap: 1rem; align-items: flex-start;">
+            <div style="background: rgba(16, 185, 129, 0.2); color: #6ee7b7; padding: 0.5rem; border-radius: 8px; font-weight: 700;">3</div>
+            <div>
+              <strong style="color: var(--text-primary); font-size: 1.05rem;" data-i18n="about_principle3_title">Respecting Independent Fact-Checkers</strong>
+              <p style="color: var(--text-secondary); font-size: 0.9rem;" data-i18n="about_principle3_desc">We provide direct access to verified non-partisan journalists (Snopes, PolitiFact, FactCheck.org) for human verification.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+ 
+      <div class="alert-box" data-i18n="about_disclaimer">
+        <strong>⚠️ Important Educational Disclaimer:</strong> TruthLens AI does not claim that linguistic analysis alone proves an article is false. Sensational style can exist in true news, and calm writing can exist in misinformation. Always verify claims across multiple reputable sources.
+      </div>
+    </div>
+  </main>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-content">
+        <div>
+          <div class="logo" style="margin-bottom: 0.5rem;">
+            <div class="logo-icon" style="width: 28px; height: 28px;">🛡️</div>
+            <span>TruthLens AI</span>
+          </div>
+          <p style="font-size: 0.85rem; color: var(--text-muted);" data-i18n="footer_tagline">Explainable Fake News Detection System</p>
+        </div>
+        <div class="footer-disclaimer" data-i18n="footer_disclaimer">
+          TruthLens AI provides machine learning assessments based on linguistic patterns learned from training data. It does not provide absolute factual verification. Always verify claims through reputable fact-checking organizations.
+        </div>
+      </div>
+      <div class="footer-bottom" data-i18n="footer_project">
+        &copy; 2026 TruthLens AI. Educational Open-Source Project.
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/i18n.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
